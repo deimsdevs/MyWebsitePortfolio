@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Demas Tubula — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1A1A2E;
+      --accent: #2563EB;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #F8FAFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 2rem;
+    }
+
+    /* Print button — hidden when printing */
+    .print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto 1.5rem;
+      padding: 0.75rem 1.2rem;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .print-bar p { font-size: 0.85rem; color: var(--muted); }
+
+    .btn-print {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.5rem;
+      border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-print:hover { background: #1d4ed8; }
+
+    /* ── RESUME CARD ── */
+    .resume {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .resume-header {
+      background: var(--ink);
+      color: #fff;
+      padding: 3rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 2rem;
+    }
+
+    .resume-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .resume-header h1 span { color: #93C5FD; }
+
+    .resume-header .title {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .resume-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-end;
+      margin-top: 0.5rem;
+    }
+
+    .resume-contacts a, .resume-contacts span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .resume-contacts a:hover { color: #93C5FD; }
+
+    /* Body */
+    .resume-body {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+    }
+
+    .resume-main { padding: 2.5rem 3rem; border-right: 1px solid var(--border); }
+    .resume-side { padding: 2.5rem 2rem; background: #F8FAFF; }
+
+    /* Section headings */
+    .r-section { margin-bottom: 2.5rem; }
+
+    .r-section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    /* Experience / Project entries */
+    .r-entry { margin-bottom: 1.8rem; }
+
+    .r-entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.3rem;
+    }
+
+    .r-entry h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .r-entry .r-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 0.1rem;
+    }
+
+    .r-entry .r-sub {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .r-entry p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .r-entry ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .r-entry ul li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.3rem;
+      line-height: 1.6;
+    }
+
+    .r-entry ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+      top: 3px;
+    }
+
+    /* Tech badges */
+    .r-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .r-badge {
+      background: #EFF6FF;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 5px;
+    }
+
+    /* Skills sidebar */
+    .skill-row {
+      margin-bottom: 1rem;
+    }
+
+    .skill-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-row-top .s-name { font-weight: 500; }
+    .skill-row-top .s-pct { color: var(--muted); font-size: 0.78rem; }
+
+    .s-bar-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .s-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* Education */
+    .edu-item { margin-bottom: 1.2rem; }
+    .edu-item h4 { font-size: 0.92rem; font-weight: 600; }
+    .edu-item p { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* Interests */
+    .interests { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .interest-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      color: var(--ink);
+    }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .resume {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      @page { margin: 0.6in; size: A4; }
+    }
+
+    @media (max-width: 700px) {
+      .resume-header { grid-template-columns: 1fr; }
+      .resume-contacts { align-items: flex-start; }
+      .resume-body { grid-template-columns: 1fr; }
+      .resume-main { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print bar -->
+  <div class="print-bar">
+    <p>Demas Tubula — Software Developer Resume</p>
+    <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="resume">
+
+    <!-- HEADER -->
+    <div class="resume-header">
+      <div>
+        <h1>Demas <span>Tubula</span></h1>
+        <p class="title">Software Developer</p>
+      </div>
+      <div class="resume-contacts">
+        <a href="mailto:demasdevs25@gmail.com">✉ demasdevs25@gmail.com</a>
+        <span>📍 Chuka, Kenya</span>
+        <a href="link">🔗 GitHub</a>
+        <a href="link">💼 LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="resume-body">
+
+      <!-- MAIN COLUMN -->
+      <div class="resume-main">
+
+        <!-- SUMMARY -->
+        <div class="r-section">
+          <p class="r-section-title">Profile</p>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">Enthusiastic software developer based in Chuka, Kenya, with a passion for building clean, functional, and user-focused web applications. Experienced in front-end and full-stack development, I enjoy solving real problems through technology and continuously expanding my skill set.</p>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="r-section">
+          <p class="r-section-title">Projects</p>
+
+          <div class="r-entry">
+            <div class="r-entry-header">
+              <h3>Unispark</h3>
+              <span class="r-date">2024 – Present</span>
+            </div>
+            <p class="r-sub">Social Platform for Students</p>
+            <ul>
+              <li>Designed and developed a student-focused social networking platform to connect peers across institutions.</li>
+              <li>Enables students to interact, make friends, and build meaningful relationships in a safe environment.</li>
+              <li>Built responsive front-end with React and back-end powered by Python.</li>
+            </ul>
+            <div class="r-badges">
+              <span class="r-badge">React</span>
+              <span class="r-badge">Python</span>
+              <span class="r-badge">JavaScript</span>
+              <span class="r-badge">HTML/CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="r-section">
+          <p class="r-section-title">Experience</p>
+          <div class="r-entry">
+            <div class="r-entry-header">
+              <h3>Freelance Software Developer</h3>
+              <span class="r-date">2023 – Present</span>
+            </div>
+            <p class="r-sub">Self-employed, Chuka, Kenya</p>
+            <ul>
+              <li>Built and maintained web applications for clients across various industries.</li>
+              <li>Delivered responsive, accessible, and performant front-end solutions.</li>
+              <li>Collaborated with clients to gather requirements and translate them into working software.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="r-section">
+          <p class="r-section-title">Education</p>
+          <div class="edu-item">
+            <h4>Bachelor's in Computer Science <span style="font-weight:400;color:var(--muted);">/ Related Field</span></h4>
+            <p>University · Chuka, Kenya · 2025 – 2029</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDE COLUMN -->
+      <div class="resume-side">
+
+        <!-- SKILLS -->
+        <div class="r-section">
+          <p class="r-section-title">Technical Skills</p>
+          <div class="skill-row">
+            <div class="skill-row-top"><span class="s-name">HTML & CSS</span><span class="s-pct">90%</span></div>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span class="s-name">JavaScript</span><span class="s-pct">80%</span></div>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span class="s-name">Python</span><span class="s-pct">75%</span></div>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span class="s-name">React</span><span class="s-pct">72%</span></div>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width:72%"></div></div>
+          </div>
+        </div>
+
+        <!-- SOFT SKILLS -->
+        <div class="r-section">
+          <p class="r-section-title">Soft Skills</p>
+          <ul style="list-style:none;padding:0;">
+            <li style="font-size:0.85rem;color:var(--muted);padding:0.3rem 0;border-bottom:1px solid var(--border);">Problem Solving</li>
+            <li style="font-size:0.85rem;color:var(--muted);padding:0.3rem 0;border-bottom:1px solid var(--border);">Team Collaboration</li>
+            <li style="font-size:0.85rem;color:var(--muted);padding:0.3rem 0;border-bottom:1px solid var(--border);">Quick Learner</li>
+            <li style="font-size:0.85rem;color:var(--muted);padding:0.3rem 0;border-bottom:1px solid var(--border);">Communication</li>
+            <li style="font-size:0.85rem;color:var(--muted);padding:0.3rem 0;">Attention to Detail</li>
+          </ul>
+        </div>
+
+        <!-- LANGUAGES -->
+        <div class="r-section">
+          <p class="r-section-title">Languages</p>
+          <div class="skill-row">
+            <div class="skill-row-top"><span class="s-name">English</span><span class="s-pct">Fluent</span></div>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span class="s-name">Swahili</span><span class="s-pct">Native</span></div>
+            <div class="s-bar-track"><div class="s-bar-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+
+        <!-- INTERESTS -->
+        <div class="r-section">
+          <p class="r-section-title">Interests</p>
+          <div class="interests">
+            <span class="interest-tag">Open Source</span>
+            <span class="interest-tag">UI/UX Design</span>
+            <span class="interest-tag">EdTech</span>
+            <span class="interest-tag">SaaS</span>
+            <span class="interest-tag">Startups</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
